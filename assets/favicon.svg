@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="tg-search-labs">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2aabee"/>
+      <stop offset="100%" stop-color="#229ed9"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0f1419"/>
+  <circle cx="28" cy="28" r="14" fill="none" stroke="url(#g)" stroke-width="4"/>
+  <line x1="38" y1="38" x2="52" y2="52" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M18 44h20a2 2 0 0 1 2 2v4H16v-4a2 2 0 0 1 2-2z" fill="#e8f4fc" opacity=".9"/>
+</svg>

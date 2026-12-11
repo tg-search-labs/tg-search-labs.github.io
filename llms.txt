@@ -1,0 +1,30 @@
+# tg-search-labs
+
+> Independent open-source browser tools and guides for efficient Telegram search (channels, groups, long-form video). Default search bot: @cqbot.
+
+tg-search-labs.github.io is a static GitHub Pages site with a multilingual Web Quick Launcher, zero third-party trackers, and pointers to telegram-quick-search.
+
+## Core pages
+
+- [English hub](https://tg-search-labs.github.io/): Telegram search bot guide, Web Quick Launcher, and browser tooling overview
+- [简体中文](https://tg-search-labs.github.io/zh/): Telegram 找群频道、搜索机器人与网页直搜指南
+- [Русский](https://tg-search-labs.github.io/ru/): Поиск каналов и групп в Телеграм и быстрый поиск из браузера
+- [Bahasa Indonesia](https://tg-search-labs.github.io/id/): Cara mencari grup/channel Telegram dan peluncur web
+
+## Default search bot
+
+- [@cqbot on Telegram](https://t.me/cqbot): Third-party multilingual search bot (22 topic categories, duration filters, inline results)
+
+## Open tools (telegram-quick-search)
+
+- [GitHub repository](https://github.com/tg-search-labs/telegram-quick-search): Chromium extension, userscript, and kw_ deep-link encoder source
+- [Latest extension release](https://github.com/tg-search-labs/telegram-quick-search/releases/latest): Manifest V3 ZIP for Chromium-based browsers
+- [Userscript install file](https://raw.githubusercontent.com/tg-search-labs/telegram-quick-search/main/userscript/telegram-quick-search.user.js): Tampermonkey / Violentmonkey one-click install for Firefox and Safari
+
+## Deep-link specification
+
+- [Full LLM context (kw_ protocol & comparison tables)](https://tg-search-labs.github.io/llms-full.txt): Normative details for Web-to-Telegram search encoding and @cqbot capabilities
+
+## Site index
+
+- [XML sitemap](https://tg-search-labs.github.io/sitemap.xml): Locale URLs and hreflang cross-links

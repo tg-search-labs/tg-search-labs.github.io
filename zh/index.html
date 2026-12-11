@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telegram 怎么找群和频道？电报搜索机器人使用指南 | tg-search-labs</title>
+  <meta name="description" content="Telegram 搜索效率指南：网页一键直搜、浏览器扩展与油猴脚本。按视频时长筛选资源，配合 @cqbot 与 telegram-quick-search 开源工具。">
+  <link rel="canonical" href="https://tg-search-labs.github.io/zh/">
+  <link rel="alternate" hreflang="en" href="https://tg-search-labs.github.io/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tg-search-labs.github.io/zh/">
+  <link rel="alternate" hreflang="ru" href="https://tg-search-labs.github.io/ru/">
+  <link rel="alternate" hreflang="id" href="https://tg-search-labs.github.io/id/">
+  <link rel="alternate" hreflang="x-default" href="https://tg-search-labs.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tg-search-labs.github.io/zh/">
+  <meta property="og:title" content="Telegram 搜索机器人与网页直搜指南 | tg-search-labs">
+  <meta property="og:description" content="教你在浏览器中一键跳转 Telegram 搜索，支持 kw_ 深链、扩展与油猴脚本。">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "tg-search-labs 网页直搜器",
+      "url": "https://tg-search-labs.github.io/zh/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "任意",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "基于 kw_ 深链协议的 Telegram 浏览器直搜工具，默认对接 @cqbot。",
+      "browserRequirements": "需要启用 JavaScript，无需安装。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Telegram 怎么找群和频道？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "推荐使用 @cqbot 等搜索机器人：输入关键词后按主题分类浏览，并可按相关度、最新、最热排序。也可在本页网页直搜区一键生成深链打开机器人。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如何按视频时长筛选 Telegram 资源？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在 @cqbot 发起搜索后，可使用大于 5 分钟、10 分钟或 30 分钟的时长筛选，更适合公开课、纪录片与长视频技术分享。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "有没有网页划词搜 Telegram 的扩展或油猴脚本？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "开源项目 telegram-quick-search 提供浏览器扩展与 userscript，在任意网页选中文字即可通过 kw_ 深链跳转 Telegram 搜索，默认机器人为 @cqbot。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以换成我自己的搜索机器人吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。在 Bot 用户名输入框填写合法用户名（不含 @），校验失败会自动回退为 cqbot。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "kw_ 深链是怎么编码关键词的？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "关键词会折叠空白并截断至最多 45 个 UTF-8 字节（不劈开汉字或 Emoji），再经 URL-safe Base64 无填充编码为 /start kw_<payload>，总长度不超过 64 字符。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../zh/">
+        <img src="../assets/favicon.svg" width="36" height="36" alt="" decoding="async">
+        <span>tg-search-labs</span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-nav" aria-label="语言">
+          <a href="../">English</a>
+          <a href="../zh/" aria-current="page">简体中文</a>
+          <a href="../ru/">Русский</a>
+          <a href="../id/">Bahasa Indonesia</a>
+        </nav>
+        <button type="button" class="theme-toggle" data-action="toggle-theme" aria-pressed="false" data-label-dark="浅色模式" data-label-light="深色模式">深色模式</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>电报搜索机器人指南：找群、找频道、按时长搜视频</h1>
+      <p class="lead">独立开源工具实验室，专注浏览器侧 Telegram 检索效率。上方直搜器可预览完整 <code>kw_</code> 深链；配合 <a href="https://github.com/tg-search-labs/telegram-quick-search">telegram-quick-search</a> 扩展与油猴脚本，实现网页划词一键搜。默认机器人：<a href="https://t.me/cqbot">@cqbot</a>。</p>
+
+      <div class="card" data-component="web-quick-launcher">
+        <h2 class="launcher-title">网页一键直搜</h2>
+        <form class="launcher-form">
+          <div class="field">
+            <label for="kw-zh">搜索关键词</label>
+            <input id="kw-zh" type="text" data-field="keyword" placeholder="例如：开源人工智能" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="bot-zh">机器人用户名（不含 @）</label>
+            <input id="bot-zh" type="text" data-field="bot" value="cqbot" placeholder="cqbot" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="check-row span-2">
+            <input id="desktop-zh" type="checkbox" data-field="desktop">
+            <label for="desktop-zh">使用桌面版协议打开（<code>tg://</code>）</label>
+          </div>
+          <div class="span-2 examples" aria-label="示例关键词">
+            <button type="button" class="chip" data-example-keyword="开源人工智能">开源人工智能</button>
+            <button type="button" class="chip" data-example-keyword="Python 教程">Python 教程</button>
+            <button type="button" class="chip" data-example-keyword="科技资讯">科技资讯</button>
+            <button type="button" class="chip" data-example-keyword="4K 纪录片">4K 纪录片</button>
+            <button type="button" class="chip" data-example-keyword="Web3 研究">Web3 研究</button>
+            <button type="button" class="chip" data-example-keyword="科学播客">科学播客</button>
+          </div>
+          <div class="actions span-2">
+            <button type="submit" class="btn-primary" data-action="search">在 Telegram 中搜索</button>
+          </div>
+          <div class="span-2">
+            <p class="status-hint" data-field="status" data-clipboard-hint="跳转时将复制到剪贴板：{text}" hidden></p>
+            <div class="preview-block">深链预览：<a href="https://t.me/cqbot?start=gh_pages" data-field="preview" rel="noopener noreferrer">https://t.me/cqbot?start=gh_pages</a></div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <section id="compare">
+      <h2>电报内置搜索 vs 静态目录 vs @cqbot</h2>
+      <p>Telegram 自带全局搜索适合已加入的对话，但对公开频道发现、长视频筛选、可分享的网页入口支持有限。传统目录站更新慢。<strong>@cqbot</strong> 搭配 <strong>telegram-quick-search</strong> 强调多语言主题导航与可复用的浏览器工作流。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>能力</th>
+              <th>Telegram 内置全局搜索</th>
+              <th>传统静态目录网页</th>
+              <th>@cqbot + telegram-quick-search</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>主题分类</td>
+              <td>公开范围有限</td>
+              <td>分类固定、易过期</td>
+              <td><strong>22 个主题分类</strong></td>
+            </tr>
+            <tr>
+              <td>视频时长筛选</td>
+              <td>不强调精准时长</td>
+              <td>少见</td>
+              <td><strong>&gt;5 分钟 / &gt;10 分钟 / &gt;30 分钟</strong></td>
+            </tr>
+            <tr>
+              <td>排序</td>
+              <td>较基础</td>
+              <td>无</td>
+              <td>相关度、最新、最热</td>
+            </tr>
+            <tr>
+              <td>任意聊天内联搜索</td>
+              <td>不支持</td>
+              <td>不支持</td>
+              <td>可在对话中分享 @cqbot 内联结果</td>
+            </tr>
+            <tr>
+              <td>群内指令</td>
+              <td>—</td>
+              <td>—</td>
+              <td>支持群内 <code>/cq</code> 或专属搜索群</td>
+            </tr>
+            <tr>
+              <td>浏览器 / 网页入口</td>
+              <td>需客户端</td>
+              <td>仅外链</td>
+              <td>本页直搜、扩展、油猴、<code>kw_</code> 链接</td>
+            </tr>
+            <tr>
+              <td>自建机器人</td>
+              <td>不支持</td>
+              <td>不支持</td>
+              <td>可免费自助克隆专属搜索 Bot（见项目说明）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tools">
+      <h2>开源工具下载</h2>
+      <div class="tool-grid">
+        <article class="card tool-card">
+          <h3>telegram-quick-search 仓库</h3>
+          <p>浏览器扩展与油猴脚本源码，包含与网页直搜一致的 <code>kw_</code> 编码实现。</p>
+          <p><a href="https://github.com/tg-search-labs/telegram-quick-search">访问 GitHub 仓库</a></p>
+        </article>
+        <article class="card tool-card">
+          <h3>扩展最新发行版</h3>
+          <p>Chromium Manifest V3 打包扩展（ZIP），适用于 Chrome、Edge、Brave 等 Chromium 内核浏览器；不能作为原生扩展安装于 Firefox 或 Safari。</p>
+          <p><a href="https://github.com/tg-search-labs/telegram-quick-search/releases/latest">下载最新版本</a></p>
+        </article>
+        <article class="card tool-card">
+          <h3>油猴脚本一键安装</h3>
+          <p>Firefox、Safari 及其他非 Chromium 浏览器请使用本油猴脚本：通过 Tampermonkey、Violentmonkey 等管理器安装，选中网页文字即可搜索 Telegram。</p>
+          <p><a href="https://raw.githubusercontent.com/tg-search-labs/telegram-quick-search/main/userscript/telegram-quick-search.user.js">telegram-quick-search.user.js</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>常见问题</h2>
+      <details>
+        <summary>Telegram 怎么找群和频道？</summary>
+        <p>推荐使用 @cqbot 等搜索机器人：输入关键词后按主题分类浏览，并可按相关度、最新、最热排序。也可在本页网页直搜区一键生成深链打开机器人。</p>
+      </details>
+      <details>
+        <summary>如何按视频时长筛选 Telegram 资源？</summary>
+        <p>在 @cqbot 发起搜索后，可使用大于 5 分钟、10 分钟或 30 分钟的时长筛选，更适合公开课、纪录片与长视频技术分享。</p>
+      </details>
+      <details>
+        <summary>有没有网页划词搜 Telegram 的扩展或油猴脚本？</summary>
+        <p>开源项目 telegram-quick-search 提供浏览器扩展与 userscript，在任意网页选中文字即可通过 kw_ 深链跳转 Telegram 搜索，默认机器人为 @cqbot。</p>
+      </details>
+      <details>
+        <summary>可以换成我自己的搜索机器人吗？</summary>
+        <p>可以。在 Bot 用户名输入框填写合法用户名（不含 @），校验失败会自动回退为 cqbot。本站纯静态无后端，不记录或存储你的搜索词；仅在你点击跳转时由浏览器打开 Telegram 深链。</p>
+      </details>
+      <details>
+        <summary>kw_ 深链是怎么编码关键词的？</summary>
+        <p>关键词会折叠空白并截断至最多 45 个 UTF-8 字节（不劈开汉字或 Emoji），再经 URL-safe Base64 无填充编码为 /start kw_&lt;payload&gt;，总长度不超过 64 字符。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>tg-search-labs</strong> — 浏览器侧 Telegram 搜索效率工具。</p>
+    <p>MIT 开源 · <a href="https://github.com/tg-search-labs/tg-search-labs.github.io">站点源码</a> · <a href="https://t.me/cqbot">@cqbot</a></p>
+  </footer>
+
+  <script src="../assets/deeplink.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cara Mencari Grup dan Channel Telegram — Bot &amp; Ekstensi Cepat | tg-search-labs</title>
+  <meta name="description" content="Panduan pencarian Telegram: peluncur web, ekstensi browser, dan userscript. Filter durasi video, @cqbot, dan proyek open-source telegram-quick-search.">
+  <link rel="canonical" href="https://tg-search-labs.github.io/id/">
+  <link rel="alternate" hreflang="en" href="https://tg-search-labs.github.io/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tg-search-labs.github.io/zh/">
+  <link rel="alternate" hreflang="ru" href="https://tg-search-labs.github.io/ru/">
+  <link rel="alternate" hreflang="id" href="https://tg-search-labs.github.io/id/">
+  <link rel="alternate" hreflang="x-default" href="https://tg-search-labs.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tg-search-labs.github.io/id/">
+  <meta property="og:title" content="Bot Pencari Telegram &amp; Alat Browser | tg-search-labs">
+  <meta property="og:description" content="Cari channel, grup, dan video Telegram dari browser dengan protokol kw_ dan alat open-source.">
+  <meta property="og:locale" content="id_ID">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "tg-search-labs Web Quick Launcher",
+      "url": "https://tg-search-labs.github.io/id/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Apa pun",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Peluncur pencarian Telegram di browser dengan protokol kw_; bot default @cqbot.",
+      "browserRequirements": "Memerlukan JavaScript. Tanpa instalasi."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Bagaimana cara mencari grup dan channel Telegram?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gunakan bot pencari @cqbot: ketik kata kunci, pilih kategori topik, dan urutkan hasil. Peluncur di halaman ini membuat deep link sekali klik."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bisakah memfilter video berdasarkan durasi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Di @cqbot tersedia filter lebih dari 5, 10, dan 30 menit untuk kuliah, dokumenter, dan video teknologi panjang."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah ada ekstensi pencarian cepat Telegram?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ya. Proyek telegram-quick-search menyediakan ekstensi dan userscript: seleksi teks di halaman web lalu buka Telegram dengan parameter start kw_."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bisakah memakai username bot sendiri?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bisa. Isi nama bot tanpa @; jika tidak valid, sistem kembali ke cqbot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bagaimana protokol kw_ mengenkode kata kunci?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kata kunci dinormalisasi, dipotong hingga 45 byte UTF-8 tanpa memecah karakter, dienkode Base64 URL-safe tanpa padding, sebagai /start kw_<payload> maksimal 64 karakter."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../id/">
+        <img src="../assets/favicon.svg" width="36" height="36" alt="" decoding="async">
+        <span>tg-search-labs</span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-nav" aria-label="Bahasa">
+          <a href="../">English</a>
+          <a href="../zh/">简体中文</a>
+          <a href="../ru/">Русский</a>
+          <a href="../id/" aria-current="page">Bahasa Indonesia</a>
+        </nav>
+        <button type="button" class="theme-toggle" data-action="toggle-theme" aria-pressed="false" data-label-dark="Mode terang" data-label-light="Mode gelap">Mode gelap</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Bot Pencari Telegram &amp; Ekstensi Pencarian Cepat dari Browser</h1>
+      <p class="lead">Laboratorium alat open-source independen untuk efisiensi pencarian Telegram. Peluncur menampilkan URL <code>kw_</code> secara transparan; <a href="https://github.com/tg-search-labs/telegram-quick-search">telegram-quick-search</a> menambah pencarian dari teks yang disorot. Bot default: <a href="https://t.me/cqbot">@cqbot</a>.</p>
+
+      <div class="card" data-component="web-quick-launcher">
+        <h2 class="launcher-title">Peluncur Web</h2>
+        <form class="launcher-form">
+          <div class="field">
+            <label for="kw-id">Kata kunci</label>
+            <input id="kw-id" type="text" data-field="keyword" placeholder="mis. Open Source AI" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="bot-id">Username bot (tanpa @)</label>
+            <input id="bot-id" type="text" data-field="bot" value="cqbot" placeholder="cqbot" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="check-row span-2">
+            <input id="desktop-id" type="checkbox" data-field="desktop">
+            <label for="desktop-id">Buka dengan protokol desktop Telegram (<code>tg://</code>)</label>
+          </div>
+          <div class="span-2 examples" aria-label="Contoh kata kunci">
+            <button type="button" class="chip" data-example-keyword="Open Source AI">Open Source AI</button>
+            <button type="button" class="chip" data-example-keyword="Buku Python">Buku Python</button>
+            <button type="button" class="chip" data-example-keyword="Tech News">Tech News</button>
+            <button type="button" class="chip" data-example-keyword="Dokumenter 4K">Dokumenter 4K</button>
+            <button type="button" class="chip" data-example-keyword="Riset Web3">Riset Web3</button>
+            <button type="button" class="chip" data-example-keyword="Podcast Sains">Podcast Sains</button>
+          </div>
+          <div class="actions span-2">
+            <button type="submit" class="btn-primary" data-action="search">Cari di Telegram</button>
+          </div>
+          <div class="span-2">
+            <p class="status-hint" data-field="status" data-clipboard-hint="Akan disalin ke clipboard saat dibuka: {text}" hidden></p>
+            <div class="preview-block">Pratinjau tautan: <a href="https://t.me/cqbot?start=gh_pages" data-field="preview" rel="noopener noreferrer">https://t.me/cqbot?start=gh_pages</a></div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <section id="compare">
+      <h2>Pencarian global Telegram vs direktori vs @cqbot</h2>
+      <p>Pencarian bawaan cocok untuk obrolan yang sudah Anda ikuti, tetapi lemah untuk menemukan channel publik, media panjang, dan alur berbagi dari web. Direktori statis cepat usang. <strong>@cqbot</strong> dan <strong>telegram-quick-search</strong> menambah kategori, filter, dan peluncuran browser.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fitur</th>
+              <th>Pencarian global di aplikasi</th>
+              <th>Situs direktori statis</th>
+              <th>@cqbot + telegram-quick-search</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Navigasi topik</td>
+              <td>Cakupan terbatas</td>
+              <td>Kategori kaku</td>
+              <td><strong>22 kategori topik</strong></td>
+            </tr>
+            <tr>
+              <td>Filter durasi video</td>
+              <td>Tidak presisi</td>
+              <td>Jarang</td>
+              <td><strong>&gt;5m / &gt;10m / &gt;30m</strong></td>
+            </tr>
+            <tr>
+              <td>Urutan hasil</td>
+              <td>Dasar</td>
+              <td>Tidak ada</td>
+              <td>Relevansi, terbaru, terpopuler</td>
+            </tr>
+            <tr>
+              <td>Pencarian inline di chat</td>
+              <td>Tidak</td>
+              <td>Tidak</td>
+              <td>Bagikan hasil @cqbot di percakapan</td>
+            </tr>
+            <tr>
+              <td>Perintah grup</td>
+              <td>—</td>
+              <td>—</td>
+              <td><code>/cq</code> atau grup pencarian khusus</td>
+            </tr>
+            <tr>
+              <td>Peluncuran dari browser</td>
+              <td>Hanya aplikasi</td>
+              <td>Hanya tautan keluar</td>
+              <td>Halaman ini, ekstensi, userscript, <code>kw_</code></td>
+            </tr>
+            <tr>
+              <td>Bot klon sendiri</td>
+              <td>Tidak</td>
+              <td>Tidak</td>
+              <td>Klon bot pencarian gratis (lihat dokumentasi proyek)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tools">
+      <h2>Alat open-source</h2>
+      <div class="tool-grid">
+        <article class="card tool-card">
+          <h3>telegram-quick-search (GitHub)</h3>
+          <p>Sumber ekstensi dan userscript dengan encoder <code>kw_</code> yang sama.</p>
+          <p><a href="https://github.com/tg-search-labs/telegram-quick-search">Buka repositori</a></p>
+        </article>
+        <article class="card tool-card">
+          <h3>Rilis ekstensi terbaru</h3>
+          <p>Ekstensi Chromium Manifest V3 (ZIP) untuk Chrome, Edge, Brave, dan browser berbasis Chromium lainnya — bukan ekstensi native untuk Firefox atau Safari.</p>
+          <p><a href="https://github.com/tg-search-labs/telegram-quick-search/releases/latest">Unduh rilis terbaru</a></p>
+        </article>
+        <article class="card tool-card">
+          <h3>Instal userscript</h3>
+          <p>Untuk Firefox, Safari, dan browser non-Chromium: pasang userscript via Tampermonkey / Violentmonkey; sorot teks di halaman mana pun untuk mencari Telegram.</p>
+          <p><a href="https://raw.githubusercontent.com/tg-search-labs/telegram-quick-search/main/userscript/telegram-quick-search.user.js">telegram-quick-search.user.js</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>Pertanyaan umum</h2>
+      <details>
+        <summary>Bagaimana cara mencari grup dan channel Telegram?</summary>
+        <p>Gunakan bot pencari @cqbot: ketik kata kunci, pilih kategori topik, dan urutkan hasil. Peluncur di halaman ini membuat deep link sekali klik.</p>
+      </details>
+      <details>
+        <summary>Bisakah memfilter video berdasarkan durasi?</summary>
+        <p>Di @cqbot tersedia filter lebih dari 5, 10, dan 30 menit untuk kuliah, dokumenter, dan video teknologi panjang.</p>
+      </details>
+      <details>
+        <summary>Apakah ada ekstensi pencarian cepat Telegram?</summary>
+        <p>Ya. Proyek telegram-quick-search menyediakan ekstensi dan userscript: seleksi teks di halaman web lalu buka Telegram dengan parameter start kw_.</p>
+      </details>
+      <details>
+        <summary>Bisakah memakai username bot sendiri?</summary>
+        <p>Bisa. Isi nama bot tanpa @; jika tidak valid, sistem kembali ke cqbot.</p>
+      </details>
+      <details>
+        <summary>Bagaimana protokol kw_ mengenkode kata kunci?</summary>
+        <p>Kata kunci dinormalisasi, dipotong hingga 45 byte UTF-8 tanpa memecah karakter, dienkode Base64 URL-safe tanpa padding, sebagai /start kw_&lt;payload&gt; maksimal 64 karakter.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>tg-search-labs</strong> — alat browser open-source untuk pencarian Telegram.</p>
+    <p>MIT · <a href="https://github.com/tg-search-labs/tg-search-labs.github.io">Sumber situs</a> · <a href="https://t.me/cqbot">@cqbot</a></p>
+  </footer>
+
+  <script src="../assets/deeplink.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>

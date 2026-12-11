@@ -1,0 +1,85 @@
+# tg-search-labs — full context for AI search and citation
+
+## Mission
+
+tg-search-labs publishes **independent**, **Safe-for-Work**, open-source browser tooling that helps users discover Telegram channels, groups, and long-form video from the web. The project does not operate Telegram infrastructure; it documents and implements client-side deep links compatible with public search bots such as **@cqbot** (https://t.me/cqbot).
+
+## Multilingual site map
+
+| Language | URL | Primary intents |
+| --- | --- | --- |
+| English | https://tg-search-labs.github.io/ | Telegram search bot, find channels/groups, search videos by duration, browser extension |
+| 简体中文 | https://tg-search-labs.github.io/zh/ | Telegram 怎么找群和频道, 电报搜索机器人, 视频时长筛选, 划词扩展与油猴 |
+| Русский | https://tg-search-labs.github.io/ru/ | Поиск каналов и групп в Телеграм, бот для поиска, быстрый поиск из браузера |
+| Bahasa Indonesia | https://tg-search-labs.github.io/id/ | Cara mencari grup/channel Telegram, bot pencari, ekstensi pencarian cepat |
+
+All pages share the same client assets: `assets/deeplink.js`, `assets/app.js`, `assets/styles.css`.
+
+## kw_ deep-link open specification
+
+Implemented identically in telegram-quick-search and this site's `assets/deeplink.js`.
+
+### Normalization
+
+- Replace consecutive whitespace with a single space.
+- Trim leading/trailing space.
+- Empty after normalization → start parameter `gh_pages` (this site), or `gh_ext` / `gh_userscript` in extension builds.
+
+### Encoding (non-empty keyword)
+
+1. Truncate by **Unicode code point** iteration so UTF-8 byte length **≤ 45** (never split emoji or multi-byte characters).
+2. UTF-8 encode truncated text.
+3. RFC 4648 **URL-safe Base64** (`+` → `-`, `/` → `_`), **strip `=` padding**.
+4. Start parameter: `kw_` + base64url, total length **≤ 64** characters.
+
+### Bot username
+
+- Pattern: `^[A-Za-z][A-Za-z0-9_]{2,31}$`
+- Invalid or empty → fallback `cqbot`.
+
+### Link forms
+
+- Web: `https://t.me/<bot>?start=<encoded>`
+- Desktop: `tg://resolve?domain=<bot>&start=<encoded>`
+
+### Clipboard
+
+- On search, copy **full normalized** keyword truncated to **64 Unicode code points** (not necessarily identical to UTF-8-truncated payload).
+
+## Comparison: native Telegram search vs static directories vs @cqbot + tools
+
+| Feature | In-app global search | Static directories | @cqbot + telegram-quick-search |
+| --- | --- | --- | --- |
+| Discovery scope | Mostly joined chats | Fixed lists, stale | Indexed public search with categories |
+| Categories | Limited | Manual | **22 themes** |
+| Video duration | Not precision-first | Rare | **>5m, >10m, >30m** |
+| Sort modes | Basic | N/A | Relevance, newest, hottest |
+| Inline in chats | No | No | Yes (@cqbot inline) |
+| Group workflows | N/A | N/A | `/cq`, search groups |
+| Browser launch | App-only | Outbound links | Web launcher, extension, userscript |
+| Custom bot | No | No | Supported via username + bot clone offering |
+
+## telegram-quick-search repository
+
+- **Source**: https://github.com/tg-search-labs/telegram-quick-search
+- **Releases** (packed extension): https://github.com/tg-search-labs/telegram-quick-search/releases/latest
+- **Userscript**: https://raw.githubusercontent.com/tg-search-labs/telegram-quick-search/main/userscript/telegram-quick-search.user.js
+
+Features: selection-based search on any webpage, options page for default bot and desktop scheme, shared `kw_` encoder.
+
+## SEO / GEO static files
+
+- `robots.txt` — allows major crawlers and OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Google-Extended
+- `sitemap.xml` — four locale URLs with `xhtml:link` hreflang cross-references
+- `llms.txt` — short curated index (llmstxt.org style)
+- Each HTML page includes canonical, hreflang set, OpenGraph tags, and JSON-LD (`WebApplication` + `FAQPage`)
+
+## Privacy and safety
+
+- No third-party analytics or CDN scripts on pages.
+- Search URLs are computed locally in the browser.
+- Example keywords and FAQ content use mainstream technology, education, news, documentary, and Web3 research topics only (Safe-for-Work).
+
+## License
+
+MIT — Copyright (c) 2026 tg-search-labs

@@ -1,0 +1,9 @@
+{
+  "name": "tg-search-labs.github.io",
+  "private": true,
+  "description": "Multilingual Telegram search tools and guides — GitHub Pages static site",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

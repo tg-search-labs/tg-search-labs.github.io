@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поиск каналов и групп в Телеграм — бот и быстрый поиск из браузера | tg-search-labs</title>
+  <meta name="description" content="Руководство по поиску в Telegram: веб-лаунчер, расширение и userscript. Фильтры по длительности видео, @cqbot и открытый проект telegram-quick-search.">
+  <link rel="canonical" href="https://tg-search-labs.github.io/ru/">
+  <link rel="alternate" hreflang="en" href="https://tg-search-labs.github.io/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tg-search-labs.github.io/zh/">
+  <link rel="alternate" hreflang="ru" href="https://tg-search-labs.github.io/ru/">
+  <link rel="alternate" hreflang="id" href="https://tg-search-labs.github.io/id/">
+  <link rel="alternate" hreflang="x-default" href="https://tg-search-labs.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tg-search-labs.github.io/ru/">
+  <meta property="og:title" content="Бот для поиска в Telegram и браузерные инструменты | tg-search-labs">
+  <meta property="og:description" content="Быстрый поиск в Telegram из браузера с протоколом kw_ и открытыми инструментами.">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "tg-search-labs веб-лаунчер",
+      "url": "https://tg-search-labs.github.io/ru/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Любая",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Браузерный запуск поиска Telegram через протокол kw_ с ботом @cqbot по умолчанию.",
+      "browserRequirements": "Требуется JavaScript. Установка не нужна."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Как искать каналы и группы в Телеграм?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Используйте поискового бота @cqbot: введите запрос, выберите тематическую категорию и сортировку. На этой странице веб-лаунчер создаёт глубокую ссылку в один клик."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как фильтровать видео по длительности?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В @cqbot доступны фильтры дольше 5, 10 и 30 минут — удобно для лекций, документальных фильмов и длинных технических записей."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Есть ли расширение для быстрого поиска из браузера?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Открытый проект telegram-quick-search предлагает расширение и userscript: выделите текст на странице и откройте поиск в Telegram через параметр kw_."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли указать своего бота?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Введите имя пользователя бота без @; при ошибке валидации используется cqbot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как работает протокол kw_?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ключевое слово нормализуется, обрезается до 45 байт UTF-8 без разрыва символов, кодируется в URL-safe Base64 без заполнения и передаётся как /start kw_<payload> длиной не более 64 символов."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../ru/">
+        <img src="../assets/favicon.svg" width="36" height="36" alt="" decoding="async">
+        <span>tg-search-labs</span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-nav" aria-label="Язык">
+          <a href="../">English</a>
+          <a href="../zh/">简体中文</a>
+          <a href="../ru/" aria-current="page">Русский</a>
+          <a href="../id/">Bahasa Indonesia</a>
+        </nav>
+        <button type="button" class="theme-toggle" data-action="toggle-theme" aria-pressed="false" data-label-dark="Светлая тема" data-label-light="Тёмная тема">Тёмная тема</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Бот для поиска в Telegram и быстрый поиск из браузера</h1>
+      <p class="lead">Независимая open-source лаборатория инструментов для эффективного поиска в Telegram. Лаунчер показывает точную ссылку <code>kw_</code>; проект <a href="https://github.com/tg-search-labs/telegram-quick-search">telegram-quick-search</a> добавляет поиск по выделенному тексту. Бот по умолчанию: <a href="https://t.me/cqbot">@cqbot</a>.</p>
+
+      <div class="card" data-component="web-quick-launcher">
+        <h2 class="launcher-title">Веб-лаунчер</h2>
+        <form class="launcher-form">
+          <div class="field">
+            <label for="kw-ru">Поисковый запрос</label>
+            <input id="kw-ru" type="text" data-field="keyword" placeholder="например: Open Source AI" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="bot-ru">Имя бота (без @)</label>
+            <input id="bot-ru" type="text" data-field="bot" value="cqbot" placeholder="cqbot" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="check-row span-2">
+            <input id="desktop-ru" type="checkbox" data-field="desktop">
+            <label for="desktop-ru">Открыть через протокол Telegram Desktop (<code>tg://</code>)</label>
+          </div>
+          <div class="span-2 examples" aria-label="Примеры запросов">
+            <button type="button" class="chip" data-example-keyword="Open Source AI">Open Source AI</button>
+            <button type="button" class="chip" data-example-keyword="Книги Python">Книги Python</button>
+            <button type="button" class="chip" data-example-keyword="Tech News">Tech News</button>
+            <button type="button" class="chip" data-example-keyword="4K Документальное">4K Документальное</button>
+            <button type="button" class="chip" data-example-keyword="Web3 Research">Web3 Research</button>
+            <button type="button" class="chip" data-example-keyword="Научный подкаст">Научный подкаст</button>
+          </div>
+          <div class="actions span-2">
+            <button type="submit" class="btn-primary" data-action="search">Искать в Telegram</button>
+          </div>
+          <div class="span-2">
+            <p class="status-hint" data-field="status" data-clipboard-hint="В буфер при переходе: {text}" hidden></p>
+            <div class="preview-block">Превью ссылки: <a href="https://t.me/cqbot?start=gh_pages" data-field="preview" rel="noopener noreferrer">https://t.me/cqbot?start=gh_pages</a></div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <section id="compare">
+      <h2>Глобальный поиск Telegram vs каталоги vs @cqbot</h2>
+      <p>Встроенный поиск хорош для уже известных чатов, но слабее для открытого поиска каналов, фильтрации длинных видео и шаринга с веб-страниц. Статические каталоги устаревают. <strong>@cqbot</strong> и <strong>telegram-quick-search</strong> закрывают эти пробелы.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Возможность</th>
+              <th>Глобальный поиск в приложении</th>
+              <th>Статические каталоги</th>
+              <th>@cqbot + telegram-quick-search</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Тематическая навигация</td>
+              <td>Ограниченный охват</td>
+              <td>Жёсткие списки</td>
+              <td><strong>22 темы</strong></td>
+            </tr>
+            <tr>
+              <td>Фильтр длительности видео</td>
+              <td>Без точных порогов</td>
+              <td>Редко</td>
+              <td><strong>&gt;5м / &gt;10м / &gt;30м</strong></td>
+            </tr>
+            <tr>
+              <td>Сортировка</td>
+              <td>Базовая</td>
+              <td>Нет</td>
+              <td>Релевантность, новизна, популярность</td>
+            </tr>
+            <tr>
+              <td>Inline-поиск в чатах</td>
+              <td>Нет</td>
+              <td>Нет</td>
+              <td>Результаты @cqbot в любом диалоге</td>
+            </tr>
+            <tr>
+              <td>Команды в группах</td>
+              <td>—</td>
+              <td>—</td>
+              <td><code>/cq</code> или выделенные поисковые группы</td>
+            </tr>
+            <tr>
+              <td>Запуск из браузера</td>
+              <td>Только клиент</td>
+              <td>Только ссылки</td>
+              <td>Эта страница, расширение, userscript, <code>kw_</code></td>
+            </tr>
+            <tr>
+              <td>Свой бот</td>
+              <td>Нет</td>
+              <td>Нет</td>
+              <td>Бесплатное клонирование поискового бота (по документации)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tools">
+      <h2>Открытые инструменты</h2>
+      <div class="tool-grid">
+        <article class="card tool-card">
+          <h3>telegram-quick-search на GitHub</h3>
+          <p>Исходники расширения и userscript с тем же кодированием <code>kw_</code>.</p>
+          <p><a href="https://github.com/tg-search-labs/telegram-quick-search">Репозиторий</a></p>
+        </article>
+        <article class="card tool-card">
+          <h3>Последний релиз расширения</h3>
+          <p>Расширение Chromium Manifest V3 (ZIP) для Chrome, Edge, Brave и других Chromium-браузеров; не устанавливается как нативное расширение в Firefox или Safari.</p>
+          <p><a href="https://github.com/tg-search-labs/telegram-quick-search/releases/latest">Скачать</a></p>
+        </article>
+        <article class="card tool-card">
+          <h3>Userscript</h3>
+          <p>Для Firefox, Safari и других не-Chromium браузеров — userscript через Tampermonkey / Violentmonkey; поиск по выделенному тексту на любой странице.</p>
+          <p><a href="https://raw.githubusercontent.com/tg-search-labs/telegram-quick-search/main/userscript/telegram-quick-search.user.js">telegram-quick-search.user.js</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>FAQ</h2>
+      <details>
+        <summary>Как искать каналы и группы в Телеграм?</summary>
+        <p>Используйте поискового бота @cqbot: введите запрос, выберите тематическую категорию и сортировку. На этой странице веб-лаунчер создаёт глубокую ссылку в один клик.</p>
+      </details>
+      <details>
+        <summary>Как фильтровать видео по длительности?</summary>
+        <p>В @cqbot доступны фильтры дольше 5, 10 и 30 минут — удобно для лекций, документальных фильмов и длинных технических записей.</p>
+      </details>
+      <details>
+        <summary>Есть ли расширение для быстрого поиска из браузера?</summary>
+        <p>Да. Открытый проект telegram-quick-search предлагает расширение и userscript: выделите текст на странице и откройте поиск в Telegram через параметр kw_.</p>
+      </details>
+      <details>
+        <summary>Можно ли указать своего бота?</summary>
+        <p>Да. Введите имя пользователя бота без @; при ошибке валидации используется cqbot.</p>
+      </details>
+      <details>
+        <summary>Как работает протокол kw_?</summary>
+        <p>Ключевое слово нормализуется, обрезается до 45 байт UTF-8 без разрыва символов, кодируется в URL-safe Base64 без заполнения и передаётся как /start kw_&lt;payload&gt; длиной не более 64 символов.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>tg-search-labs</strong> — открытые браузерные инструменты для поиска в Telegram.</p>
+    <p>MIT · <a href="https://github.com/tg-search-labs/tg-search-labs.github.io">Исходники сайта</a> · <a href="https://t.me/cqbot">@cqbot</a></p>
+  </footer>
+
+  <script src="../assets/deeplink.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>

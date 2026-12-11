@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telegram Search Bot — Find Channels, Groups &amp; Videos | tg-search-labs</title>
+  <meta name="description" content="Free Telegram search tools: web quick launcher, browser extension, and userscript. Discover channels, groups, and long-form videos with @cqbot and telegram-quick-search.">
+  <link rel="canonical" href="https://tg-search-labs.github.io/">
+  <link rel="alternate" hreflang="en" href="https://tg-search-labs.github.io/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tg-search-labs.github.io/zh/">
+  <link rel="alternate" hreflang="ru" href="https://tg-search-labs.github.io/ru/">
+  <link rel="alternate" hreflang="id" href="https://tg-search-labs.github.io/id/">
+  <link rel="alternate" hreflang="x-default" href="https://tg-search-labs.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tg-search-labs.github.io/">
+  <meta property="og:title" content="Telegram Search Bot &amp; Browser Tools | tg-search-labs">
+  <meta property="og:description" content="Search Telegram channels, groups, and videos from your browser. Open-source kw_ deep links, extension, and userscript.">
+  <meta property="og:locale" content="en_US">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "tg-search-labs Web Quick Launcher",
+      "url": "https://tg-search-labs.github.io/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Browser-based Telegram search launcher using the kw_ deep-link protocol with @cqbot.",
+      "browserRequirements": "Requires JavaScript. No install required."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the best Telegram search bot for channels and groups?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "@cqbot is a popular multilingual search bot with 22 topic categories, relevance and recency sorting, and video duration filters (over 5, 10, or 30 minutes). You can start from this page, the telegram-quick-search extension, or by messaging the bot directly at https://t.me/cqbot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I search Telegram videos by duration?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "After opening @cqbot, run a query and use duration filters such as greater than 5 minutes, 10 minutes, or 30 minutes to narrow results to lectures, documentaries, and long-form tech talks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a browser extension for Telegram search?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The open-source telegram-quick-search project provides a browser extension and userscript that turn selected text on any webpage into a Telegram deep link using the kw_ start parameter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use my own Telegram bot username?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This launcher validates bot usernames and defaults to @cqbot. If you operate a compatible search bot, enter its username in the bot field; invalid names safely fall back to cqbot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the kw_ deep link protocol work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keywords are normalized, truncated to 45 UTF-8 bytes without splitting characters, encoded as URL-safe Base64 without padding, and appended as /start kw_<payload> so the total start parameter stays within 64 characters."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img src="assets/favicon.svg" width="36" height="36" alt="" decoding="async">
+        <span>tg-search-labs</span>
+      </a>
+      <div class="header-actions">
+        <nav class="lang-nav" aria-label="Language">
+          <a href="/" aria-current="page">English</a>
+          <a href="/zh/">简体中文</a>
+          <a href="/ru/">Русский</a>
+          <a href="/id/">Bahasa Indonesia</a>
+        </nav>
+        <button type="button" class="theme-toggle" data-action="toggle-theme" aria-pressed="false" data-label-dark="Light mode" data-label-light="Dark mode">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Telegram Search Bot &amp; How to Find Channels, Groups, and Videos</h1>
+      <p class="lead">Independent open-source lab for browser-side Telegram discovery. Launch a search in one click, preview the exact <code>kw_</code> deep link, and pair with <a href="https://github.com/tg-search-labs/telegram-quick-search">telegram-quick-search</a> for selection-based search anywhere on the web. Default bot: <a href="https://t.me/cqbot">@cqbot</a>.</p>
+
+      <div class="card" data-component="web-quick-launcher">
+        <h2 class="launcher-title">Web Quick Launcher</h2>
+        <form class="launcher-form">
+          <div class="field">
+            <label for="kw-en">Search keyword</label>
+            <input id="kw-en" type="text" data-field="keyword" placeholder="e.g. Open Source AI" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="bot-en">Bot username (without @)</label>
+            <input id="bot-en" type="text" data-field="bot" value="cqbot" placeholder="cqbot" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="check-row span-2">
+            <input id="desktop-en" type="checkbox" data-field="desktop">
+            <label for="desktop-en">Open with Telegram desktop protocol (<code>tg://</code>)</label>
+          </div>
+          <div class="span-2 examples" aria-label="Example queries">
+            <button type="button" class="chip" data-example-keyword="Open Source AI">Open Source AI</button>
+            <button type="button" class="chip" data-example-keyword="Python Books">Python Books</button>
+            <button type="button" class="chip" data-example-keyword="Tech News">Tech News</button>
+            <button type="button" class="chip" data-example-keyword="4K Documentary">4K Documentary</button>
+            <button type="button" class="chip" data-example-keyword="Web3 Research">Web3 Research</button>
+            <button type="button" class="chip" data-example-keyword="Science Podcast">Science Podcast</button>
+          </div>
+          <div class="actions span-2">
+            <button type="submit" class="btn-primary" data-action="search">Search on Telegram</button>
+          </div>
+          <div class="span-2">
+            <p class="status-hint" data-field="status" data-clipboard-hint="Clipboard on launch: {text}" hidden></p>
+            <div class="preview-block">Deep link preview: <a href="https://t.me/cqbot?start=gh_pages" data-field="preview" rel="noopener noreferrer">https://t.me/cqbot?start=gh_pages</a></div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <section id="compare">
+      <h2>Telegram global search vs directories vs @cqbot</h2>
+      <p>Native Telegram search is fast for chats you already joined, but it is weak for discovery, duration-aware media, and shareable search flows across the open web. Static link directories go stale. <strong>@cqbot</strong> plus <strong>telegram-quick-search</strong> targets cross-language discovery with structured filters.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Telegram in-app global search</th>
+              <th>Static directory websites</th>
+              <th>@cqbot + telegram-quick-search</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Topic navigation</td>
+              <td>Limited public scope</td>
+              <td>Fixed categories, often outdated</td>
+              <td><strong>22 themed categories</strong> (tech, learning, news, and more)</td>
+            </tr>
+            <tr>
+              <td>Video duration filters</td>
+              <td>Not precision-focused</td>
+              <td>Rare</td>
+              <td><strong>&gt;5m / &gt;10m / &gt;30m</strong> filters for lectures and documentaries</td>
+            </tr>
+            <tr>
+              <td>Sort modes</td>
+              <td>Basic</td>
+              <td>N/A</td>
+              <td>Relevance, newest, hottest</td>
+            </tr>
+            <tr>
+              <td>Inline search in any chat</td>
+              <td>No</td>
+              <td>No</td>
+              <td>Share @cqbot inline results in conversations</td>
+            </tr>
+            <tr>
+              <td>Group commands</td>
+              <td>N/A</td>
+              <td>N/A</td>
+              <td><code>/cq</code> in supported groups or dedicated search groups</td>
+            </tr>
+            <tr>
+              <td>Browser &amp; web launch</td>
+              <td>App only</td>
+              <td>Outbound links only</td>
+              <td>This page, extension, userscript, <code>kw_</code> links</td>
+            </tr>
+            <tr>
+              <td>Run your own bot</td>
+              <td>No</td>
+              <td>No</td>
+              <td>Free self-service clone of a dedicated search bot (project docs)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tools">
+      <h2>Open-source Telegram search tools</h2>
+      <div class="tool-grid">
+        <article class="card tool-card">
+          <h3>telegram-quick-search (GitHub)</h3>
+          <p>Extension and userscript source, <code>kw_</code> encoder, and release artifacts. Zero tracking; works with any compatible bot username.</p>
+          <p><a href="https://github.com/tg-search-labs/telegram-quick-search">View repository</a></p>
+        </article>
+        <article class="card tool-card">
+          <h3>Latest extension release</h3>
+          <p>Chromium Manifest V3 extension (ZIP) for Chrome, Edge, Brave, and other Chromium-based browsers — not compatible with Firefox or Safari as a native extension.</p>
+          <p><a href="https://github.com/tg-search-labs/telegram-quick-search/releases/latest">Download latest release</a></p>
+        </article>
+        <article class="card tool-card">
+          <h3>Userscript one-click install</h3>
+          <p>For Firefox, Safari, and other non-Chromium browsers: install via Tampermonkey, Violentmonkey, or compatible userscript managers. Select text on any page to search Telegram.</p>
+          <p><a href="https://raw.githubusercontent.com/tg-search-labs/telegram-quick-search/main/userscript/telegram-quick-search.user.js">telegram-quick-search.user.js</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>Frequently asked questions</h2>
+      <details>
+        <summary>What is the best Telegram search bot for channels and groups?</summary>
+        <p>@cqbot is a popular multilingual search bot with 22 topic categories, relevance and recency sorting, and video duration filters (over 5, 10, or 30 minutes). You can start from this page, the telegram-quick-search extension, or by messaging the bot directly at <a href="https://t.me/cqbot">https://t.me/cqbot</a>.</p>
+      </details>
+      <details>
+        <summary>How do I search Telegram videos by duration?</summary>
+        <p>After opening @cqbot, run a query and use duration filters such as greater than 5 minutes, 10 minutes, or 30 minutes to narrow results to lectures, documentaries, and long-form tech talks.</p>
+      </details>
+      <details>
+        <summary>Is there a browser extension for Telegram search?</summary>
+        <p>Yes. The open-source telegram-quick-search project provides a browser extension and userscript that turn selected text on any webpage into a Telegram deep link using the kw_ start parameter.</p>
+      </details>
+      <details>
+        <summary>Can I use my own Telegram bot username?</summary>
+        <p>This launcher validates bot usernames and defaults to @cqbot. If you operate a compatible search bot, enter its username in the bot field; invalid names safely fall back to cqbot.</p>
+      </details>
+      <details>
+        <summary>How does the kw_ deep link protocol work?</summary>
+        <p>Keywords are normalized, truncated to 45 UTF-8 bytes without splitting characters, encoded as URL-safe Base64 without padding, and appended as /start kw_&lt;payload&gt; so the total start parameter stays within 64 characters.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>tg-search-labs</strong> — open browser tools for Telegram search efficiency.</p>
+    <p>MIT licensed · <a href="https://github.com/tg-search-labs/tg-search-labs.github.io">Site source</a> · <a href="https://t.me/cqbot">@cqbot</a></p>
+  </footer>
+
+  <script src="assets/deeplink.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
